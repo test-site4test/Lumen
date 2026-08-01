@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lumen — Light that pays attention.</title>
+<meta name="description" content="Lumen is an ambient light object that senses warmth, sound and presence, then answers in light. No screen. No app to open. Reservations open now.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='30%25'%3E%3Cstop offset='0%25' stop-color='%23FFDCB8'/%3E%3Cstop offset='45%25' stop-color='%23FF6A3D'/%3E%3Cstop offset='100%25' stop-color='%238B6BFF'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='42' fill='url(%23g)'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- grain -->
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ================= PRELOADER ================= -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader__inner">
+    <div class="preloader__mark">
+      <div class="preloader__lottie" id="preloaderLottie"></div>
+    </div>
+    <div class="preloader__count"><span id="preloaderCount">0</span><span class="preloader__percent">%</span></div>
+    <div class="preloader__label">LUMEN — CALIBRATING LIGHT</div>
+  </div>
+  <div class="preloader__curtain preloader__curtain--l"></div>
+  <div class="preloader__curtain preloader__curtain--r"></div>
+</div>
+
+<!-- ================= CURSOR ================= -->
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"><span class="cursor-ring__label" id="cursorLabel"></span></div>
+
+<!-- ================= SCROLL PROGRESS ================= -->
+<div class="progress-bar" aria-hidden="true"><div class="progress-bar__fill" id="progressFill"></div></div>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="#hero" class="nav__logo" data-magnetic data-cursor-scale="1.4">
+      <span class="nav__dot" id="navDot"></span>
+      <span class="nav__wordmark">Lumen</span>
+    </a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#story" data-cursor-text="View">Design</a>
+      <a href="#inside" data-cursor-text="View">Inside</a>
+      <a href="#timeline" data-cursor-text="View">Timeline</a>
+      <a href="#pricing" data-cursor-text="View">Pricing</a>
+      <a href="#faq" data-cursor-text="View">FAQ</a>
+    </nav>
+    <div class="nav__actions">
+      <a href="#pricing" class="btn btn--small btn--primary" data-magnetic data-cursor-text="Go">
+        <span>Reserve</span>
+      </a>
+      <button class="nav__burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= MOBILE MENU ================= -->
+<div class="mobile-menu" id="mobileMenu">
+  <nav class="mobile-menu__links">
+    <a href="#story">Design</a>
+    <a href="#inside">Inside</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a href="#pricing" class="btn btn--primary mobile-menu__cta">Reserve — $50</a>
+</div>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="hero">
+    <div class="hero__aurora" aria-hidden="true">
+      <svg class="aurora-svg" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <filter id="grainy" x="-20%" y="-20%" width="140%" height="140%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="7" result="noise"/>
+            <feColorMatrix in="noise" type="matrix" values="0 0 0 0 1  0 0 0 0 0.55  0 0 0 0 0.3  0 0 0 0.9 0" result="tintA"/>
+            <feGaussianBlur in="tintA" stdDeviation="40"/>
+          </filter>
+          <filter id="grainy2" x="-20%" y="-20%" width="140%" height="140%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.01 0.016" numOctaves="2" seed="21" result="noise2"/>
+            <feColorMatrix in="noise2" type="matrix" values="0 0 0 0 0.55  0 0 0 0 0.4  0 0 0 0 1  0 0 0 0.85 0" result="tintB"/>
+            <feGaussianBlur in="tintB" stdDeviation="46"/>
+          </filter>
+        </defs>
+        <rect class="aurora-blob aurora-blob--a" x="-100" y="-50" width="700" height="600" filter="url(#grainy)"/>
+        <rect class="aurora-blob aurora-blob--b" x="600" y="200" width="700" height="600" filter="url(#grainy2)"/>
+      </svg>
+    </div>
+    <div class="hero__spotlight" id="heroSpotlight" aria-hidden="true"></div>
+
+    <div class="hero__canvas-wrap" data-parallax="0.12">
+      <canvas id="heroCanvas"></canvas>
+    </div>
+
+    <div class="hero__content">
+      <p class="hero__eyebrow" data-reveal>
+        <span class="eyebrow__dot"></span>RESERVATIONS OPEN — SHIPS Q4 2026
+      </p>
+      <h1 class="hero__title">
+        <span class="hero__line" data-split="chars">Light that pays</span>
+        <span class="hero__line" data-split="chars">attention.</span>
+      </h1>
+      <p class="hero__sub" data-reveal>
+        No screen. No app you have to open. Lumen reads the room — the hour, the noise,
+        the people in it — and answers in light.
+      </p>
+      <div class="hero__actions" data-reveal>
+        <a href="#pricing" class="btn btn--primary btn--lg" data-magnetic data-cursor-text="Reserve">
+          <span>Reserve — $50 deposit</span>
+        </a>
+        <button class="btn btn--ghost btn--lg" id="watchFilm" data-magnetic data-cursor-text="Play">
+          <i class="fa-solid fa-play"></i><span>Watch the film</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="hero__cue" data-reveal>
+      <span class="hero__cue-line"><i></i></span>
+      <span class="hero__cue-label">Scroll</span>
+    </div>
+  </section>
+
+  <!-- ================= TICKER ================= -->
+  <section class="ticker" aria-hidden="true">
+    <svg class="ticker__wave" viewBox="0 0 1600 120" preserveAspectRatio="none">
+      <path class="ticker__wave-path ticker__wave-path--1" d="M0,60 C 200,10 400,110 600,60 C 800,10 1000,110 1200,60 C 1350,25 1500,90 1600,60" />
+      <path class="ticker__wave-path ticker__wave-path--2" d="M0,60 C 200,110 400,10 600,60 C 800,110 1000,10 1200,60 C 1350,95 1500,30 1600,60" />
+    </svg>
+    <div class="ticker__track">
+      <div class="ticker__set">
+        <span>2000K—6500K ADAPTIVE COLOR</span><span>·</span>
+        <span>HAND-CAST BOROSILICATE GLASS</span><span>·</span>
+        <span>FOUR-SENSOR PRESENCE ARRAY</span><span>·</span>
+        <span>NO ADS. NO ACCOUNT REQUIRED.</span><span>·</span>
+        <span>30-DAY STANDBY</span><span>·</span>
+        <span>DESIGNED &amp; ASSEMBLED IN-HOUSE</span><span>·</span>
+      </div>
+      <div class="ticker__set" aria-hidden="true">
+        <span>2000K—6500K ADAPTIVE COLOR</span><span>·</span>
+        <span>HAND-CAST BOROSILICATE GLASS</span><span>·</span>
+        <span>FOUR-SENSOR PRESENCE ARRAY</span><span>·</span>
+        <span>NO ADS. NO ACCOUNT REQUIRED.</span><span>·</span>
+        <span>30-DAY STANDBY</span><span>·</span>
+        <span>DESIGNED &amp; ASSEMBLED IN-HOUSE</span><span>·</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STORY (pinned scroll) ================= -->
+  <section class="story" id="story">
+    <div class="story__pin">
+      <div class="story__canvas-wrap">
+        <canvas id="storyCanvas"></canvas>
+      </div>
+
+      <div class="story__rail">
+        <button class="story__rail-dot" data-panel="0"><i>01</i><em>Form</em></button>
+        <button class="story__rail-dot" data-panel="1"><i>02</i><em>Sense</em></button>
+        <button class="story__rail-dot" data-panel="2"><i>03</i><em>Glow</em></button>
+        <button class="story__rail-dot" data-panel="3"><i>04</i><em>Sound</em></button>
+        <button class="story__rail-dot" data-panel="4"><i>05</i><em>Power</em></button>
+      </div>
+
+      <div class="story__panels">
+        <article class="story__panel" data-panel="0">
+          <p class="story__eyebrow">01 · FORM</p>
+          <h2 class="story__title">Cast from a single piece of glass.</h2>
+          <p class="story__desc">Every shell is hand-cast in borosilicate, then hand-polished for eleven minutes
+            so light leaves it without a single hotspot. No two are perfectly identical — that's the process, not a flaw.</p>
+          <p class="story__spec">104 material trials · 3 factories · 1 shape</p>
+        </article>
+        <article class="story__panel" data-panel="1">
+          <p class="story__eyebrow">02 · SENSE</p>
+          <h2 class="story__title">Four senses, fused into one read of the room.</h2>
+          <p class="story__desc">Ambient light, sound floor, air movement and presence are sampled twelve times a
+            second and blended into a single number: how the room feels right now.</p>
+          <p class="story__spec">12Hz sampling · 6m radius · 120ms response</p>
+        </article>
+        <article class="story__panel" data-panel="2">
+          <p class="story__eyebrow">03 · GLOW</p>
+          <h2 class="story__title">A color temperature for every hour.</h2>
+          <p class="story__desc">Lumen drifts from a cool 6500K at your desk at noon to a low 2000K ember by
+            midnight — the same curve daylight follows, just indoors, without you touching a switch.</p>
+          <p class="story__spec">2000K–6500K range · 16M shades · 0 switches</p>
+        </article>
+        <article class="story__panel" data-panel="3">
+          <p class="story__eyebrow">04 · SOUND</p>
+          <h2 class="story__title">Quiet enough to disappear.</h2>
+          <p class="story__desc">A 15mm driver plays soundscapes tuned to the light — rain with dusk, static hush
+            with the deep amber of 2AM — at a volume you feel more than hear.</p>
+          <p class="story__spec">15mm driver · 28dB floor · 6 soundscapes</p>
+        </article>
+        <article class="story__panel" data-panel="4">
+          <p class="story__eyebrow">05 · POWER</p>
+          <h2 class="story__title">Charges in a bowl of light.</h2>
+          <p class="story__desc">Set it on the optional dock and it charges by induction, glowing while it feeds —
+            thirty days of standby from a single overnight sit.</p>
+          <p class="story__spec">30-day standby · 18hr active glow · Qi dock</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BENTO / INSIDE ================= -->
+  <section class="inside" id="inside">
+    <div class="section-head">
+      <p class="eyebrow">INSIDE LUMEN</p>
+      <h2 class="section-title">Everything happens quietly.</h2>
+      <p class="section-sub">Six systems, working underneath a single piece of glass.</p>
+    </div>
+
+    <div class="bento-grid">
+      <div class="bento-card bento-card--lg" data-tilt>
+        <div class="bento-card__glow"></div>
+        <div class="bento-card__radar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <i class="fa-solid fa-satellite-dish bento-card__icon"></i>
+        <h3>Presence sensing</h3>
+        <p>Knows when you've walked into the room before you reach for a switch — and when you've left, so it can rest.</p>
+      </div>
+
+      <div class="bento-card" data-tilt>
+        <div class="bento-card__glow"></div>
+        <i class="fa-solid fa-circle-half-stroke bento-card__icon"></i>
+        <h3>Adaptive color</h3>
+        <p>2000K to 6500K, shifting with the hour and the light already in the room.</p>
+      </div>
+
+      <div class="bento-card" data-tilt>
+        <div class="bento-card__glow"></div>
+        <i class="fa-solid fa-gem bento-card__icon"></i>
+        <h3>Cast diffuser</h3>
+        <p>Hand-polished borosilicate glass, so the glow has no visible source.</p>
+      </div>
+
+      <div class="bento-card bento-card--wide" data-tilt>
+        <div class="bento-card__glow"></div>
+        <i class="fa-solid fa-volume-low bento-card__icon"></i>
+        <h3>Whisper speaker</h3>
+        <p>A 15mm driver built for texture, not volume — ambient sound that sits under your attention rather than over it.</p>
+      </div>
+
+      <div class="bento-card" data-tilt>
+        <div class="bento-card__glow"></div>
+        <i class="fa-solid fa-battery-full bento-card__icon"></i>
+        <h3>30-day standby</h3>
+        <p>One overnight charge on the dock carries a full month of ambient use.</p>
+      </div>
+
+      <div class="bento-card" data-tilt>
+        <div class="bento-card__glow"></div>
+        <i class="fa-solid fa-wifi-slash bento-card__icon"></i>
+        <h3>Works alone</h3>
+        <p>No Wi-Fi, no account, no app required. Connect one only if you want finer control.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PLACEMENT (interactive cards) ================= -->
+  <section class="placement" id="placement">
+    <div class="section-head section-head--row">
+      <div>
+        <p class="eyebrow">WHERE IT LIVES</p>
+        <h2 class="section-title">One object, three moods.</h2>
+      </div>
+      <p class="section-sub">Tilt each card — Lumen's glow adjusts the same way in the room.</p>
+    </div>
+
+    <div class="placement-grid">
+      <div class="placement-card placement-card--desk" data-tilt data-tilt-strength="16">
+        <div class="placement-card__sheen"></div>
+        <span class="placement-card__tag">6500K · Daylight</span>
+        <i class="fa-solid fa-laptop placement-card__icon"></i>
+        <h3>On the desk</h3>
+        <p>Cool and clear through working hours, dimming the moment you step away.</p>
+      </div>
+      <div class="placement-card placement-card--shelf" data-tilt data-tilt-strength="16">
+        <div class="placement-card__sheen"></div>
+        <span class="placement-card__tag">4000K · Evening</span>
+        <i class="fa-solid fa-mug-hot placement-card__icon"></i>
+        <h3>On the shelf</h3>
+        <p>Warms as the room fills with sound — dinner, a film, people talking.</p>
+      </div>
+      <div class="placement-card placement-card--bedside" data-tilt data-tilt-strength="16">
+        <div class="placement-card__sheen"></div>
+        <span class="placement-card__tag">2000K · Midnight</span>
+        <i class="fa-solid fa-moon placement-card__icon"></i>
+        <h3>By the bed</h3>
+        <p>Falls to a low ember by midnight, low enough to not fight your sleep.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STATS ================= -->
+  <section class="stats" id="stats">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-item__value"><span data-counter="250" data-duration="1.6">0</span><small>lm</small></div>
+        <p class="stat-item__label">Peak light output</p>
+      </div>
+      <div class="stat-item">
+        <div class="stat-item__value"><span data-counter="30" data-duration="1.2">0</span><small>days</small></div>
+        <p class="stat-item__label">Standby on one charge</p>
+      </div>
+      <div class="stat-item">
+        <div class="stat-item__value"><span data-counter="120" data-duration="1.6">0</span><small>ms</small></div>
+        <p class="stat-item__label">Sensor response time</p>
+      </div>
+      <div class="stat-item">
+        <div class="stat-item__value"><span data-counter="6" data-duration="1">0</span><small>m</small></div>
+        <p class="stat-item__label">Presence sensing radius</p>
+      </div>
+      <div class="stat-item">
+        <div class="stat-item__value"><span data-counter="4" data-duration="0.9">0</span><small>fused</small></div>
+        <p class="stat-item__label">Ambient sensors on board</p>
+      </div>
+      <div class="stat-item stat-item--feature">
+        <div class="stat-item__value"><span data-counter="0" data-duration="0.6">0</span><small>screens</small></div>
+        <p class="stat-item__label">And we intend to keep it that way</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TIMELINE ================= -->
+  <section class="timeline-section" id="timeline">
+    <div class="section-head">
+      <p class="eyebrow">HOW WE GOT HERE</p>
+      <h2 class="section-title">Three years, one object.</h2>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline__line"><div class="timeline__line-fill" id="timelineFill"></div></div>
+
+      <div class="timeline__item timeline__item--left">
+        <div class="timeline__card">
+          <p class="timeline__year">2023</p>
+          <h3>First breadboard</h3>
+          <p>A sensor rig the size of a shoebox, wired to a desk lamp, proving the idea could respond to a room at all.</p>
+        </div>
+        <span class="timeline__dot"></span>
+      </div>
+      <div class="timeline__item timeline__item--right">
+        <div class="timeline__card">
+          <p class="timeline__year">2024</p>
+          <h3>104 glass samples</h3>
+          <p>Months spent casting borosilicate at three factories until light left the shell with no visible source.</p>
+        </div>
+        <span class="timeline__dot"></span>
+      </div>
+      <div class="timeline__item timeline__item--left">
+        <div class="timeline__card">
+          <p class="timeline__year">2025</p>
+          <h3>Sensor fusion, solved</h3>
+          <p>Four separate signals collapsed into one dependable read of a room — the hard part, finally working.</p>
+        </div>
+        <span class="timeline__dot"></span>
+      </div>
+      <div class="timeline__item timeline__item--right timeline__item--now">
+        <div class="timeline__card">
+          <p class="timeline__year">2026</p>
+          <h3>Lumen ships</h3>
+          <p>Reservations are open now. First units leave the studio in Q4.</p>
+        </div>
+        <span class="timeline__dot"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRICING ================= -->
+  <section class="pricing" id="pricing">
+    <div class="section-head">
+      <p class="eyebrow">RESERVE YOURS</p>
+      <h2 class="section-title">Fully refundable. No rush.</h2>
+    </div>
+
+    <div class="pricing-toggle" role="group" aria-label="Pricing display">
+      <span class="pricing-toggle__label" data-state="deposit" data-active="true">Reserve with deposit</span>
+      <button class="pricing-toggle__switch" id="pricingToggle" role="switch" aria-checked="false" aria-label="Toggle between deposit and full price">
+        <span class="pricing-toggle__knob"></span>
+      </button>
+      <span class="pricing-toggle__label" data-state="full">Pay in full now</span>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <h3>Lumen</h3>
+        <p class="pricing-card__desc">The object, a USB-C cable, and a quick-start card.</p>
+        <div class="pricing-card__price"><span>$</span><b data-deposit="50" data-full="249">50</b></div>
+        <p class="pricing-card__note" data-note>Due today · $249 total</p>
+        <ul class="pricing-card__features">
+          <li><i class="fa-solid fa-check"></i>Adaptive color engine</li>
+          <li><i class="fa-solid fa-check"></i>Four-sensor presence array</li>
+          <li><i class="fa-solid fa-check"></i>15mm ambient speaker</li>
+          <li><i class="fa-solid fa-check"></i>2-year warranty</li>
+        </ul>
+        <a href="#" class="btn btn--outline" data-magnetic data-cursor-text="Go">Reserve</a>
+      </div>
+
+      <div class="pricing-card pricing-card--featured">
+        <span class="pricing-card__badge">Most reserved</span>
+        <h3>Lumen + Dock</h3>
+        <p class="pricing-card__desc">Everything in Lumen, plus the induction charging dock.</p>
+        <div class="pricing-card__price"><span>$</span><b data-deposit="50" data-full="299">50</b></div>
+        <p class="pricing-card__note" data-note>Due today · $299 total</p>
+        <ul class="pricing-card__features">
+          <li><i class="fa-solid fa-check"></i>Everything in Lumen</li>
+          <li><i class="fa-solid fa-check"></i>Qi charging dock, glows while it feeds</li>
+          <li><i class="fa-solid fa-check"></i>30-day standby per charge</li>
+          <li><i class="fa-solid fa-check"></i>2-year warranty</li>
+        </ul>
+        <a href="#" class="btn btn--primary" data-magnetic data-cursor-text="Go">Reserve</a>
+      </div>
+
+      <div class="pricing-card">
+        <h3>Lumen Studio</h3>
+        <p class="pricing-card__desc">Three units, synced, with three docks — one per room.</p>
+        <div class="pricing-card__price"><span>$</span><b data-deposit="50" data-full="649">50</b></div>
+        <p class="pricing-card__note" data-note>Due today · $649 total</p>
+        <ul class="pricing-card__features">
+          <li><i class="fa-solid fa-check"></i>3× Lumen + 3× Dock</li>
+          <li><i class="fa-solid fa-check"></i>Room-to-room sync</li>
+          <li><i class="fa-solid fa-check"></i>Save $48 vs. separate</li>
+          <li><i class="fa-solid fa-check"></i>2-year warranty</li>
+        </ul>
+        <a href="#" class="btn btn--outline" data-magnetic data-cursor-text="Go">Reserve</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="faq" id="faq">
+    <svg class="faq__wave" viewBox="0 0 1600 200" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,100 C 300,20 500,180 800,100 C 1100,20 1300,180 1600,100" />
+    </svg>
+    <div class="section-head">
+      <p class="eyebrow">QUESTIONS</p>
+      <h2 class="section-title">Everything we get asked.</h2>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-item__question" aria-expanded="true">
+          <span>Do I need to install an app?</span><i class="fa-solid fa-plus"></i>
+        </button>
+        <div class="faq-item__answer">
+          <p>No. Lumen works fully on its own out of the box. The companion app is optional, for people who want
+            to nudge the color curve or name their rooms — most owners never open it after week one.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-item__question" aria-expanded="false">
+          <span>How long does the battery actually last?</span><i class="fa-solid fa-plus"></i>
+        </button>
+        <div class="faq-item__answer">
+          <p>About 18 hours of active, sensing glow, or up to 30 days sitting in standby waiting for you to walk
+            back into the room. A full charge on the dock takes roughly three hours.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-item__question" aria-expanded="false">
+          <span>Can I lock the color manually?</span><i class="fa-solid fa-plus"></i>
+        </button>
+        <div class="faq-item__answer">
+          <p>Yes — a long press on the base freezes the current tone until you press again. Useful for photography,
+            video calls, or just deciding you like where it landed.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-item__question" aria-expanded="false">
+          <span>Does it keep working while it's charging?</span><i class="fa-solid fa-plus"></i>
+        </button>
+        <div class="faq-item__answer">
+          <p>Yes, fully — the dock was designed so Lumen never has to go dark to feed. It senses and glows exactly
+            as normal while it draws power.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-item__question" aria-expanded="false">
+          <span>Where do you ship, and when?</span><i class="fa-solid fa-plus"></i>
+        </button>
+        <div class="faq-item__answer">
+          <p>We currently ship to the US, Canada, the UK and the EU. First reservations leave the studio in Q4 2026,
+            in the order they were placed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="cta-banner" id="cta">
+    <div class="cta-banner__aurora" aria-hidden="true"></div>
+    <p class="eyebrow">LIMITED FIRST BATCH</p>
+    <h2 class="cta-banner__title" data-split="chars">Reserve before it ships out.</h2>
+    <p class="cta-banner__sub">$50 fully-refundable deposit. Ships Q4 2026.</p>
+    <a href="#pricing" class="btn btn--primary btn--lg" data-magnetic data-cursor-text="Reserve">
+      <span>Reserve — $50 deposit</span>
+    </a>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="footer__top">
+    <div class="footer__newsletter">
+      <p class="eyebrow">STAY IN THE LOOP</p>
+      <h3>Get notified before each batch.</h3>
+      <form class="footer__form" id="newsletterForm">
+        <input type="email" placeholder="you@email.com" required aria-label="Email address">
+        <button type="submit" aria-label="Subscribe" data-magnetic data-cursor-text="Go"><i class="fa-solid fa-arrow-right"></i></button>
+      </form>
+      <p class="footer__form-note" id="newsletterNote">No spam. One email per batch, at most.</p>
+    </div>
+
+    <div class="footer__grid">
+      <div class="footer__col">
+        <p class="footer__col-title">Product</p>
+        <a href="#story">Design</a>
+        <a href="#inside">Inside Lumen</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title">Studio</p>
+        <a href="#">Journal</a>
+        <a href="#">Careers</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title">Support</p>
+        <a href="#faq">FAQ</a>
+        <a href="#">Warranty</a>
+        <a href="#">Shipping</a>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title">Legal</p>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer__wordmark" aria-hidden="true">Lumen</div>
+
+  <div class="footer__bottom">
+    <p>© 2026 Lumen Objects, Inc. — designed and assembled in-house.</p>
+    <div class="footer__social">
+      <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+    </div>
+    <button class="footer__totop" id="backToTop" data-magnetic aria-label="Back to top">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+  </div>
+</footer>
+
+<!-- ================= FILM MODAL ================= -->
+<div class="film-modal" id="filmModal">
+  <div class="film-modal__backdrop" data-close></div>
+  <div class="film-modal__panel">
+    <button class="film-modal__close" id="filmModalClose" aria-label="Close" data-magnetic><i class="fa-solid fa-xmark"></i></button>
+    <div class="film-modal__aurora" aria-hidden="true"></div>
+    <p class="eyebrow">THE FILM</p>
+    <h3>Premieres when Lumen ships.</h3>
+    <p>We're saving the first watch for reservation holders — it'll land in your inbox alongside tracking, the day units leave the studio.</p>
+  </div>
+</div>
+
+<!-- ================= LIBRARIES ================= -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+<script type="module" src="script.js"></script>
+</body>
+</html>
